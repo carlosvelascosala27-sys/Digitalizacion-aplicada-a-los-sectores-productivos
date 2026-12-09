@@ -1,26 +1,33 @@
-**Alumnos** Carlos Velasco Sala  y Anass Belghiti
+**Alumnos:** Carlos Velasco Sala y Anass Belghiti
 
 ## Punto de partida
 
+Hemos mirado el proyecto `proyecto_pistas` de Carlos, que funciona con XAMPP en Windows, y hemos contestado las cuatro preguntas.
 
-1. en el proyecto pistas de mi compañero carlos velasco sala tiene como nombre de ususario  root y  la contraseña vacia
-2. una vez reiniciado el equipo habria que inicar el xampp y encender el  servidor apache y el servidor mysql de forma manual
-3. al provocar un error en el codigo los registros de dicho error quedan registrados en la ruta logs de XAMPP
-4. mi entorno (XAMPP) usa PHP PHP 8.2.12 (cli) (built: Oct 24 2023 21:15:15) (ZTS Visual C++ 2019 x64) y el de ANASS usa la misma versión, PHP 8.2.12 (cli) (built: Oct 24 2023 21:15:15) (ZTS Visual C++ 2019 x64)
+1. **Usuario de la base de datos.** El proyecto entra en MySQL con el usuario `root` y la contraseña vacía.
+   - **Con usuarios reales:** cualquiera que llegue a la base de datos entra como administrador sin contraseña y puede ver, cambiar o borrar todos los datos, los de las pistas y los de cualquier otra base de datos del servidor.
 
+2. **Qué hay que hacer después de reiniciar.** Hay que abrir el panel de XAMPP y arrancar a mano Apache y MySQL. Si no, la web no funciona.
+   - **Con usuarios reales:** si el servidor se reinicia de noche, por un corte de luz o por una actualización, la web se queda caída hasta que alguien se dé cuenta y lo arranque. Mientras tanto nadie puede reservar.
 
+3. **Dónde queda registrado un error.** Provocamos un error en el código PHP y quedó apuntado en el log de errores de Apache:
 
-# Entrega de Proxmox
+   ```
+   C:\xampp\apache\logs\error.log
+   ```
 
+   Las líneas salen con la etiqueta `[php:error]`, la hora, la IP del cliente y el fichero y la línea del error. En `php.ini` aparece `error_log="C:\xampp\php\logs\php_error_log"`, pero esa carpeta no existe, así que PHP lo acaba escribiendo en el `error.log` de Apache.
+   - **Con usuarios reales:** el usuario solo ve una página en blanco o un error y no sabe qué ha pasado. Para enterarnos tendríamos que entrar en el PC y abrir el fichero a mano. Nadie nos avisa, y el fichero crece sin límite.
 
-**Práctica:** Actividad 2: Las dos máquinas (Proxmox, IPs fijas y validación por ping)
+4. **Versión del lenguaje.** Los dos tenemos la misma versión de PHP:
 
-### Enlace al Repositorio de GitHub
-El inventario completo de la infraestructura se encuentra documentado en el fichero `infra/maquinas.md` dentro del siguiente repositorio:
+   ```
+   PHP 8.2.12 (cli) (built: Oct 24 2023 21:15:15) (ZTS Visual C++ 2019 x64)
+   ```
 
-* **URL del Repositorio:** [https://github.com/carlosvelascosala27-sys/practica-proxmox](https://github.com/carlosvelascosala27-sys/practica-proxmox)
+   - **Con usuarios reales:** ahora coincide, pero es casualidad porque cada uno se ha instalado XAMPP por su cuenta. Si el servidor tuviera otra versión, algo que funciona en nuestro PC podría fallar en producción y no nos daríamos cuenta hasta que lo usara alguien.
 
-### Resumen de la Configuración
-* **Máquina `dev.grupo3` (VM 101):** IP estática `192.168.50.11/24` (2 vCPU, 1 GB RAM, 15 GB Disco).
-* **Máquina `pro.grupo3` (VM 102):** IP estática `192.168.50.12/24` (2 vCPU, 1 GB RAM, 15 GB Disco).
-* **Verificación:** Conectividad bidireccional comprobada mediante `ping` con un 0% de pérdida de paquetes.
+## Máquinas del grupo (A1.2)
+
+El inventario de las dos máquinas está en [`infra/maquinas.md`](infra/maquinas.md).
+
