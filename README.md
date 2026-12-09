@@ -10,18 +10,22 @@ Repositorio de la práctica de la asignatura Digitalización aplicada a los sect
 
 | Ruta | Descripción |
 | :--- | :--- |
-| `bitracora.md` | Bitácora de la práctica A1.1 (punto de partida). |
+| `bitacora.md` | Bitácora de la práctica A1.1 (punto de partida). |
 | `infra/maquinas.md` | Inventario de máquinas del grupo (A1.2). |
 | `infra/acceso.md` | Acceso y entorno de desarrollo (A1.3). |
 | `infra/produccion.md` | Endurecimiento de la máquina de producción (A1.4). |
 | `infra/despliegue.md` | Despliegue del tablón en producción (A1.5). |
 | `infra/tablon-api.service` | Unidad de systemd de la API (A1.5). |
 | `infra/tablon.nginx.conf` | Configuración de Nginx para `pro.grupo3` (A1.5). |
+| `infra/medicion.md` | Medición del despliegue a mano (A1.6). |
+| `infra/desplegar.sh` | Script del despliegue a mano (A1.6). |
+| `infra/testigo.txt` | Salida del testigo durante los despliegues (A1.6). |
 
 ## Estado de las actividades
 
-- **A1.1:** completada en `bitracora.md`.
+- **A1.1:** completada en `bitacora.md`.
 - **A1.2:** inventario de máquinas en `infra/maquinas.md`.
-- **A1.3:** documentada en `infra/acceso.md`, realizada en local sobre un Proxmox propio en VirtualBox.
-- **A1.4:** documentada en `infra/produccion.md`, realizada en local sobre un Proxmox propio en VirtualBox.
-- **A1.5:** documentada en `infra/despliegue.md`, realizada en local sobre un Proxmox propio en VirtualBox. El tablón funciona en `http://pro.grupo3` con `entorno: produccion`.
+- **A1.3:** documentada en `infra/acceso.md`, en el Proxmox del instituto.
+- **A1.4:** documentada en `infra/produccion.md`, en el Proxmox local de VirtualBox.
+- **A1.5:** documentada en `infra/despliegue.md`, en el Proxmox local de VirtualBox. El tablón funciona en `http://pro.grupo3` con `entorno: produccion`.
+- **A1.6:** documentada en `infra/medicion.md`, en el Proxmox local de VirtualBox.
