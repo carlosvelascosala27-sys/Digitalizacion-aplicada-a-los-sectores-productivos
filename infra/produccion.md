@@ -2,53 +2,38 @@
 
 **Alumnos:** Carlos Velasco Sala y Anass Belghiti
 
-**Máquina:** pro.grupo3 (VM 102, nodo Proxmox `hilario`), IP 192.168.50.12
+**Máquina:** pro.grupo3 (VM 120, Proxmox del instituto), IP 192.168.205.115 (DHCP), usuario `c27`
 
 ## Entorno
 
-La práctica se ha hecho en local, sobre un Proxmox propio instalado en VirtualBox en el PC de Carlos. `pro.grupo3` es la VM 102 de ese Proxmox, no una máquina del aula. La aplicación no se ha instalado en esta máquina.
+Este documento recoge lo hecho en el Proxmox del instituto. Todas las órdenes se ejecutaron en `pro.grupo3` como `c27` con `sudo`, salvo la comprobación del punto 5, que se hizo desde `dev.grupo3`.
 
-## Preparación
+La aplicación no se ha instalado en esta máquina. Node y PostgreSQL ya estaban instalados como preparación para la A1.5.
 
-Antes de cambiar la VM se hizo una instantánea desde el nodo:
-
-```
-qm snapshot 102 antes-a14 --description "Antes de A1.4"
-```
-
-Con el disco montado desde el nodo y la VM apagada, se hicieron estos cambios:
-
-- `/etc/network/interfaces`: se añadió `gateway 192.168.50.1` a `ens18`.
-- `/etc/resolv.conf`: `nameserver 1.1.1.1` y `nameserver 8.8.8.8`.
-- `/etc/hostname` y `/etc/hosts`: nombre `pro.grupo3`.
-- `/home/c27/.ssh/authorized_keys`: claves de Carlos y Anass.
-- `/root/.ssh/authorized_keys`: clave temporal de Carlos para trabajar como root. Se borró al terminar y root ya no entra por SSH.
-
-Paquetes instalados como root:
+Paquetes usados en esta práctica:
 
 ```
-apt-get update
-apt-get install -y --no-install-recommends sudo curl ufw nginx
-usermod -aG sudo c27
+sudo apt-get install -y --no-install-recommends ufw nginx curl
 ```
+
+Versiones: ufw 0.36.2 y nginx 1.26.3.
 
 ## 1. Usuario de servicio
 
 ```
-useradd --system --no-create-home --shell /usr/sbin/nologin tablon
+sudo useradd --system --no-create-home --shell /usr/sbin/nologin tablon
 getent passwd tablon
 ls -d /home/tablon
-passwd -S tablon
-su - tablon
+sudo passwd -S tablon
+sudo su - tablon
 ```
 
 Salida:
 
 ```
-tablon:x:988:988::/home/tablon:/usr/sbin/nologin
+tablon:x:999:989::/home/tablon:/usr/sbin/nologin
 ls: no se puede acceder a '/home/tablon': No existe el fichero o el directorio
-tablon L 2026-11-01 -1 -1 -1 -1
-su: atención: no se puede cambiar el directorio a /home/tablon: No existe el fichero o el directorio
+tablon L 2026-11-12 -1 -1 -1 -1
 Actualmente esta cuenta no está disponible.
 ```
 
@@ -57,28 +42,28 @@ Resultado: no se puede iniciar sesión con `tablon`. No tiene intérprete de ór
 ## 2. Directorio de la aplicación
 
 ```
-mkdir -p /opt/tablon
-chown tablon:tablon /opt/tablon
-chmod 750 /opt/tablon
+sudo mkdir -p /opt/tablon
+sudo chown tablon:tablon /opt/tablon
+sudo chmod 750 /opt/tablon
 ls -ld /opt/tablon
 ```
 
 Salida:
 
 ```
-drwxr-x--- 2 tablon tablon 4096 nov  1 23:38 /opt/tablon
+drwxr-x--- 2 tablon tablon 4096 nov 12 16:35 /opt/tablon
 ```
 
 ## 3. Cortafuegos
 
 ```
-ufw default deny incoming
-ufw default allow outgoing
-ufw allow 22/tcp
-ufw allow 80/tcp
-ufw allow 443/tcp
-ufw --force enable
-ufw status verbose
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw allow 22/tcp
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+sudo ufw --force enable
+sudo ufw status verbose
 ```
 
 Salida de `ufw status verbose`:
@@ -104,9 +89,9 @@ Después de activarlo, se comprobó que `c27` sigue entrando por SSH con su clav
 ## 4. Nginx
 
 ```
-echo '<h1>pro.grupo3 - pagina de prueba</h1>' > /var/www/html/index.html
-rm -f /var/www/html/index.nginx-debian.html
-systemctl enable --now nginx
+echo '<h1>pro.grupo3 - pagina de prueba</h1>' | sudo tee /var/www/html/index.html
+sudo rm -f /var/www/html/index.nginx-debian.html
+sudo systemctl enable --now nginx
 systemctl is-active nginx
 curl -s -m 5 http://localhost/
 ```
@@ -120,17 +105,17 @@ active
 
 ## 5. Comprobación desde dev.grupo3
 
-Desde `dev.grupo3`, como `c27`:
+En `dev.grupo3`:
 
 ```
-curl -sS -m 5 http://192.168.50.12:3000
-curl -sS -m 5 http://192.168.50.12/
+curl -sS -m 5 http://192.168.205.115:3000
+curl -sS -m 5 http://192.168.205.115/
 ```
 
 Salida:
 
 ```
-curl: (28) Connection timed out after 5177 milliseconds
+curl: (28) Connection timed out after 5002 milliseconds
 <h1>pro.grupo3 - pagina de prueba</h1>
 ```
 
