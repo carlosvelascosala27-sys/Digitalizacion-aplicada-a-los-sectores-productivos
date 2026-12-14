@@ -8,6 +8,20 @@ Pasos para llevar una versión nueva de `dev.grupo3` a `pro.grupo3` en el Proxmo
 
 ## 0. Antes de empezar
 
+Levantar los servidores: en Proxmox, **Start** en la VM 119 y en la 120. En pro todo arranca solo (PostgreSQL, Nginx, `tablon-api`). En dev la API no es un servicio y se arranca a mano:
+
+```
+cd ~/tablon-avisos/api
+nohup node --env-file=.env server.js > ~/api.log 2>&1 &
+curl http://localhost:3000/api/version
+```
+
+En pro lo comprobamos así:
+
+```
+systemctl is-active postgresql nginx tablon-api
+```
+
 Las IP van por DHCP y pueden cambiar. Lo miramos en la consola de cada VM en Proxmox (`https://192.168.200.14:8006`):
 
 ```
