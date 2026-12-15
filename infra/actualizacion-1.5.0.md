@@ -8,9 +8,7 @@
 - `pro.grupo3`: `192.168.203.101`
 - Usuario `c27`.
 
-Todos los comandos se copian tal cual, sin cambiar nada. La versión se escribe una sola vez al principio de cada máquina (`VERSION=1.5.0`) y el commit lo saca `git` solo. El commit viaja dentro del paquete, en el archivo `api/COMMIT`, así en pro no hay que escribirlo a mano.
-
-Cada vez que se entra en una máquina hay que volver a lanzar la línea `VERSION=1.5.0`, porque al salir se pierde.
+Todos los comandos se copian tal cual, sin cambiar nada, y se pegan de uno en uno. El commit lo saca `git` solo y viaja dentro del paquete, en el archivo `api/COMMIT`, así en pro no hay que escribirlo a mano.
 
 ## 1. PRO: cómo está antes del cambio
 
@@ -47,10 +45,6 @@ ssh c27@192.168.203.95
 ```
 
 ```
-VERSION=1.5.0
-```
-
-```
 cd ~/tablon-avisos
 ```
 
@@ -67,7 +61,7 @@ cd ~/tablon-avisos/api
 ```
 
 ```
-npm version $VERSION --no-git-tag-version --allow-same-version
+npm version 1.5.0 --no-git-tag-version --allow-same-version
 ```
 
 ```
@@ -81,15 +75,11 @@ cd ~/tablon-avisos
 ```
 
 ```
-git commit -am "Version $VERSION"
+git commit -am "Version 1.5.0"
 ```
 
 ```
-COMMIT=$(git rev-parse --short HEAD)
-```
-
-```
-echo $COMMIT
+git rev-parse --short HEAD
 ```
 
 Salida:
@@ -100,7 +90,7 @@ PEGAR AQUÍ
 
 ## 3. DEV: crear el paquete
 
-Seguimos en dev, sin salir (si se sale, hay que repetir `VERSION=1.5.0` y `COMMIT=$(git -C ~/tablon-avisos rev-parse --short HEAD)`).
+Seguimos en dev.
 
 ```
 cd ~/tablon-avisos
@@ -119,7 +109,7 @@ cp api/server.js api/db.js api/package.json api/package-lock.json api/.env.examp
 ```
 
 ```
-echo $COMMIT > ~/build/tablon/api/COMMIT
+git -C ~/tablon-avisos rev-parse --short HEAD > ~/build/tablon/api/COMMIT
 ```
 
 ```
@@ -143,11 +133,11 @@ cd ~/build
 ```
 
 ```
-tar -czf tablon-$VERSION.tgz -C tablon api web
+tar -czf tablon-1.5.0.tgz -C tablon api web
 ```
 
 ```
-sha256sum tablon-$VERSION.tgz
+sha256sum tablon-1.5.0.tgz
 ```
 
 Tiene que acabar en `tablon-1.5.0.tgz`. Salida:
@@ -165,11 +155,7 @@ exit
 Ya en el Mac (`MacBook-Pro-de-Mohamed:~`):
 
 ```
-VERSION=1.5.0
-```
-
-```
-scp -3 c27@192.168.203.95:build/tablon-$VERSION.tgz c27@192.168.203.101:/tmp/
+scp -3 c27@192.168.203.95:build/tablon-1.5.0.tgz c27@192.168.203.101:/tmp/
 ```
 
 ## 5. PRO: desplegar
@@ -179,11 +165,7 @@ ssh c27@192.168.203.101
 ```
 
 ```
-VERSION=1.5.0
-```
-
-```
-sha256sum /tmp/tablon-$VERSION.tgz
+sha256sum /tmp/tablon-1.5.0.tgz
 ```
 
 Tiene que salir la misma huella que en dev. Salida:
@@ -197,21 +179,17 @@ sudo systemctl stop tablon-api
 ```
 
 ```
-sudo tar -xzf /tmp/tablon-$VERSION.tgz -C /opt/tablon
+sudo tar -xzf /tmp/tablon-1.5.0.tgz -C /opt/tablon
 ```
 
 ```
-COMMIT=$(sudo cat /opt/tablon/api/COMMIT)
-```
-
-```
-echo $COMMIT
+sudo cat /opt/tablon/api/COMMIT
 ```
 
 Tiene que salir el mismo commit que en dev.
 
 ```
-sudo sed -i "s/^APP_VERSION=.*/APP_VERSION=$VERSION/; s/^GIT_COMMIT=.*/GIT_COMMIT=$COMMIT/" /opt/tablon/api/.env
+sudo sed -i "s/^APP_VERSION=.*/APP_VERSION=1.5.0/; s/^GIT_COMMIT=.*/GIT_COMMIT=$(sudo cat /opt/tablon/api/COMMIT)/" /opt/tablon/api/.env
 ```
 
 ```
@@ -231,7 +209,7 @@ sudo systemctl start tablon-api
 ```
 
 ```
-rm /tmp/tablon-$VERSION.tgz
+rm /tmp/tablon-1.5.0.tgz
 ```
 
 ## 6. PRO: cómo está después del cambio
@@ -260,6 +238,7 @@ exit
 
 ## Si algo falla
 
-- `No existe el fichero` con el `.tgz`: no se ha lanzado `VERSION=1.5.0` en esa máquina, o el `package.json` no dice `1.5.0` (paso 2).
+- `No existe el fichero` con el `.tgz`: el paquete no se ha creado o no se ha copiado. Mirar desde el Mac con `ssh c27@192.168.203.95 ls -l build`.
+- Sale `[200~` delante de un comando: se ha pegado mal. Borrar la línea y pegar el comando solo.
 - `Permission denied (publickey)` en el `scp -3`: se ha lanzado desde dev o pro; hay que lanzarlo desde el Mac.
 - `502` en el `curl`: la API está arrancando, esperar unos segundos. Si sigue, `sudo journalctl -u tablon-api -n 30`.
