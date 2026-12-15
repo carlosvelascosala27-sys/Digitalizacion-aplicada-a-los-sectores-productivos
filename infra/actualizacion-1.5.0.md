@@ -85,7 +85,7 @@ git -C ~/tablon-avisos commit -am "Version 1.5.0"
 ```
 
 ```
-git rev-parse --short HEAD
+git -C ~/tablon-avisos rev-parse --short HEAD
 ```
 
 Salida:
@@ -113,7 +113,7 @@ mkdir -p ~/build/tablon/api
 ```
 
 ```
-cp api/server.js api/db.js api/package.json api/package-lock.json api/.env.example ~/build/tablon/api/
+cp ~/tablon-avisos/api/server.js ~/tablon-avisos/api/db.js ~/tablon-avisos/api/package.json ~/tablon-avisos/api/package-lock.json ~/tablon-avisos/api/.env.example ~/build/tablon/api/
 ```
 
 ```
@@ -121,7 +121,7 @@ git -C ~/tablon-avisos rev-parse --short HEAD > ~/build/tablon/api/COMMIT
 ```
 
 ```
-cp -r web ~/build/tablon/web
+cp -r ~/tablon-avisos/web ~/build/tablon/web
 ```
 
 ```
