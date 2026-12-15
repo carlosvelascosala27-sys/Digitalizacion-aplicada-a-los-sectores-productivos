@@ -2,8 +2,8 @@
 
 Pasos para llevar una versión nueva de `dev.grupo3` a `pro.grupo3` en el Proxmox del instituto. Es lo mismo que la A1.5, pero sobre un `pro` que ya está funcionando.
 
-- `dev.grupo3`: `192.168.205.114`
-- `pro.grupo3`: `192.168.205.115`
+- `dev.grupo3`: `192.168.203.95`
+- `pro.grupo3`: `192.168.203.101`
 - Usuario `c27`, entrando con clave SSH.
 
 ## 0. Antes de empezar
@@ -33,14 +33,14 @@ Si han cambiado, usamos las nuevas en todos los comandos.
 Comprobamos que entramos sin contraseña:
 
 ```
-ssh c27@192.168.205.114
-ssh c27@192.168.205.115
+ssh c27@192.168.203.95
+ssh c27@192.168.203.101
 ```
 
 En el PC que abre el navegador, `pro.grupo3` tiene que apuntar a pro. En Windows, desde PowerShell como administrador:
 
 ```
-Add-Content C:\Windows\System32\drivers\etc\hosts "192.168.205.115 pro.grupo3"
+Add-Content C:\Windows\System32\drivers\etc\hosts "192.168.203.101 pro.grupo3"
 ```
 
 En Mac, `sudo nano /etc/hosts` y añadimos la misma línea. Si había una línea `127.0.0.1 pro.grupo3` de cuando lo hicimos en local, la borramos.
@@ -48,7 +48,7 @@ En Mac, `sudo nano /etc/hosts` y añadimos la misma línea. Si había una línea
 ## 1. Dev: hacer el cambio
 
 ```
-ssh c27@192.168.205.114
+ssh c27@192.168.203.95
 cd ~/tablon-avisos
 nano web/index.html
 nano api/package.json
@@ -77,7 +77,7 @@ Solo se borra `~/build/tablon`, no los `.tgz`, así nos quedan los de las versio
 ## 3. PC: copiar el artefacto de dev a pro
 
 ```
-scp -3 c27@192.168.205.114:build/tablon-1.1.0.tgz c27@192.168.205.115:/tmp/
+scp -3 c27@192.168.203.95:build/tablon-1.1.0.tgz c27@192.168.203.101:/tmp/
 ```
 
 Con `-3` la copia pasa por el PC, así dev y pro no necesitan conectarse entre ellas. Para hacerlo, la clave SSH del PC tiene que valer en las dos máquinas.
@@ -85,14 +85,14 @@ Con `-3` la copia pasa por el PC, así dev y pro no necesitan conectarse entre e
 Si no vale en las dos, lo hacemos en dos pasos:
 
 ```
-scp c27@192.168.205.114:build/tablon-1.1.0.tgz .
-scp tablon-1.1.0.tgz c27@192.168.205.115:/tmp/
+scp c27@192.168.203.95:build/tablon-1.1.0.tgz .
+scp tablon-1.1.0.tgz c27@192.168.203.101:/tmp/
 ```
 
 ## 4. Pro: desplegar
 
 ```
-ssh c27@192.168.205.115
+ssh c27@192.168.203.101
 sha256sum /tmp/tablon-1.1.0.tgz
 sudo systemctl stop tablon-api
 sudo tar -xzf /tmp/tablon-1.1.0.tgz -C /opt/tablon
