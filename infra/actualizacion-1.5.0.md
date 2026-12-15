@@ -75,6 +75,12 @@ cd ~/tablon-avisos
 ```
 
 ```
+git add api/package.json api/package-lock.json
+```
+
+`npm version` cambia también `package-lock.json`, y sin este `git add` no entraría en el commit.
+
+```
 git commit -am "Version 1.5.0"
 ```
 
