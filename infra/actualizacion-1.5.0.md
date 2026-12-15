@@ -52,7 +52,7 @@ cd ~/tablon-avisos
 nano web/index.html
 ```
 
-Cambio hecho: DESCRIBIR AQUÍ
+Cambio hecho: en `web/index.html` cambiamos el título de la pestaña (`<title>`) de `Tablón de de de` a `Tablón de de anass`.
 
 Para cambiar la versión no usamos `nano`: este comando cambia `package.json` y `package-lock.json` a la vez.
 
@@ -91,8 +91,10 @@ git rev-parse --short HEAD
 Salida:
 
 ```
-PEGAR AQUÍ
+ea5a0ff
 ```
+
+En dev quedaron dos commits: `b43f889 Version 1.5.0` (cambio de versión en `package.json` y `package-lock.json`) y `ea5a0ff Version 1.5.0: cambio en index.html` (el cambio del título). El paquete se creó con el último, `ea5a0ff`.
 
 ## 3. DEV: crear el paquete
 
@@ -149,7 +151,7 @@ sha256sum tablon-1.5.0.tgz
 Tiene que acabar en `tablon-1.5.0.tgz`. Salida:
 
 ```
-PEGAR AQUÍ
+f0791f06cbf26580226d17f2e42e802c50c353d51f8fb2c995e3a3731af23239  tablon-1.5.0.tgz
 ```
 
 ```
@@ -174,7 +176,7 @@ ssh c27@192.168.203.101
 sha256sum /tmp/tablon-1.5.0.tgz
 ```
 
-Tiene que salir la misma huella que en dev. Salida:
+Tiene que salir la misma huella que en dev (`f0791f06...`). Salida:
 
 ```
 PEGAR AQUÍ
@@ -192,7 +194,7 @@ sudo tar -xzf /tmp/tablon-1.5.0.tgz -C /opt/tablon
 sudo cat /opt/tablon/api/COMMIT
 ```
 
-Tiene que salir el mismo commit que en dev.
+Tiene que salir el mismo commit que en dev: `ea5a0ff`.
 
 ```
 sudo sed -i "s/^APP_VERSION=.*/APP_VERSION=1.5.0/; s/^GIT_COMMIT=.*/GIT_COMMIT=$(sudo cat /opt/tablon/api/COMMIT)/" /opt/tablon/api/.env
@@ -228,7 +230,7 @@ systemctl status tablon-api --no-pager
 curl http://127.0.0.1/api/version
 ```
 
-Tiene que salir `"version":"1.5.0"` y el commit de dev. Salida:
+Tiene que salir `"version":"1.5.0"` y `"commit":"ea5a0ff"`. Salida:
 
 ```
 PEGAR AQUÍ
