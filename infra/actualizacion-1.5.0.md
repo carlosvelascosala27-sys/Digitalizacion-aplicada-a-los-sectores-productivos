@@ -76,7 +76,35 @@ ea5a0ff (HEAD -> main) Version 1.5.0: cambio en index.html
 
 ## 3. DEV: el tar
 
-El paquete se prepara en `~/build/tablon` (copiando `api` y `web`, con `config.js` apuntando a `http://pro.grupo3`, como en `actualizar.md`) y se deja en `/tmp` de dev:
+Antes del `tar` hay que preparar la carpeta `~/build/tablon` con `api` y `web`. Si no, el `tar` falla con `web: No se puede efectuar stat`.
+
+```
+rm -rf ~/build/tablon
+```
+
+```
+mkdir -p ~/build/tablon/api
+```
+
+```
+cp ~/tablon-avisos/api/server.js ~/tablon-avisos/api/db.js ~/tablon-avisos/api/package.json ~/tablon-avisos/api/package-lock.json ~/tablon-avisos/api/.env.example ~/build/tablon/api/
+```
+
+```
+cp -r ~/tablon-avisos/web ~/build/tablon/web
+```
+
+```
+sed -i "s#API_URL: 'http://localhost:3000'#API_URL: 'http://pro.grupo3'#" ~/build/tablon/web/config.js
+```
+
+```
+cd ~/build/tablon/api
+```
+
+```
+npm ci --omit=dev
+```
 
 ```
 tar -czf /tmp/tablon-1.5.0.tgz -C ~/build/tablon api web
