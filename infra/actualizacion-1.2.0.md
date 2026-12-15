@@ -24,7 +24,7 @@ Salida:
 PEGAR AQUÍ
 ```
 
-Captura de `http://pro.grupo3/` antes del cambio:
+Abrimos en el navegador `http://192.168.203.101` y hacemos captura antes del cambio:
 
 ![Pro antes](captura-pro-antes-1.2.0.png)
 
@@ -200,7 +200,7 @@ Salida:
 PEGAR AQUÍ
 ```
 
-Captura de `http://pro.grupo3/` después del cambio:
+Abrimos en el navegador `http://192.168.203.101` y hacemos captura después del cambio:
 
 ![Pro después](captura-pro-despues-1.2.0.png)
 
