@@ -19,6 +19,7 @@ Repositorio de la práctica de la asignatura Digitalización aplicada a los sect
 | `infra/tablon.nginx.conf` | Configuración de Nginx para `pro.grupo3` (A1.5). |
 | `infra/actualizar.md` | Cómo llevar una versión nueva de dev a pro. |
 | `infra/actualizacion-1.5.0.md` | Actualización del tablón a la versión 1.5.0, paso a paso. |
+| `infra/actualizacion-1.8.0.md` | Actualización del tablón a la versión 1.8.0, paso a paso. |
 | `infra/medicion.md` | Medición del despliegue a mano (A1.6). |
 | `infra/desplegar.sh` | Script del despliegue a mano (A1.6). |
 | `infra/testigo.txt` | Salida del testigo durante los despliegues (A1.6). |
